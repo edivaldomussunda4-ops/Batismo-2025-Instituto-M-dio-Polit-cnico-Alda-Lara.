@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Festival Académico dos Calouros — Batismo dos Alunos</title>
+  <meta name="description" content="Festival Académico dos Calouros — Batismo dos Alunos. Compre fitas, veja galeria e entre em contacto com o administrador.">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root{--blue:#0b6fb8;--gold:#d4af37;--black:#071627;--muted:#6b7280;--bg:#fbfeff;--card:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Montserrat',sans-serif;background:linear-gradient(180deg,#fbfeff,#f2f9ff);color:var(--black)}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .site-icon{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#4aa0e8);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:10px;align-items:center}
+    .btn{padding:8px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .btn-blue{background:var(--blue);color:#fff}
+    .btn-gold{background:var(--gold);color:#072035}
+    .btn-ghost{background:transparent;border:1px solid rgba(11,111,184,0.12);padding:8px 12px;border-radius:8px}
+    .card{background:var(--card);padding:16px;border-radius:10px;margin-top:18px;box-shadow:0 8px 28px rgba(2,10,20,0.05)}
+    .gallery{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .gallery img{width:calc(33.333% - 8px);height:120px;object-fit:cover;border-radius:8px}
+    .muted{color:var(--muted);font-size:14px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:8px;border:1px solid #e6eef9;text-align:left}
+    th{background:var(--blue);color:white}
+    .toast{position:fixed;right:18px;bottom:18px;background:var(--black);color:white;padding:12px;border-radius:10px;z-index:9999;display:none}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,10,20,0.45);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
+    .modal{width:100%;max-width:560px;background:white;border-radius:12px;padding:18px;box-shadow:0 20px 60px rgba(2,10,20,0.4)}
+    @media(max-width:900px){ .gallery img{width:calc(50% - 8px)} }
+  </style>
+
+  <link rel="icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect rx="12" width="64" height="64" fill="%230b6fb8"/><text x="50%" y="52%" font-family="Montserrat" font-weight="700" font-size="22" text-anchor="middle" fill="%23fff">AL</text></svg>'>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="site-icon">AL</div>
+        <div>
+          <div style="font-weight:800;color:var(--blue)">Festival Académico dos Calouros</div>
+          <div class="muted">Subtema: Batismo dos Alunos — Instituto Médio Politécnico Alda Lara</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="btn btn-blue" onclick="document.getElementById('fitas').scrollIntoView({behavior:'smooth'})">🎀 Comprar Fitas</button>
+        <button class="btn btn-gold" onclick="document.getElementById('galeriaSection').scrollIntoView({behavior:'smooth'})">📸 Galeria</button>
+        <button class="btn btn-ghost" id="btnAdmin" onclick="openAdminLogin()">Painel do Administrador</button>
+      </nav>
+    </header>
+
+    <main class="card" role="main" style="display:flex;justify-content:space-between;gap:18px;align-items:flex-start">
+      <div style="flex:1">
+        <h1 style="margin:0;color:var(--blue)">Festival Académico dos Calouros</h1>
+        <p class="muted">Subtema: <strong>Batismo dos Alunos</strong> — Data: <strong>06/12/2025 • 15h</strong></p>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-blue" onclick="document.getElementById('fitas').scrollIntoView({behavior:'smooth'})">🎟 Comprar Fitas</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('galeriaSection').scrollIntoView({behavior:'smooth'})">Ver Galeria</button>
+        </div>
+      </div>
+
+      <div style="width:320px">
+        <div style="padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 6px 18px rgba(13,45,76,0.04)">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:64px;height:64px;border-radius:10px;background:linear-gradient(180deg,var(--gold),#c5942d);display:flex;align-items:center;justify-content:center;font-weight:800">🎀</div>
+            <div>
+              <div style="font-weight:700;color:var(--blue)">Fitas da Celebração</div>
+              <div class="muted">Área Normal: 2.500 Kz • Área VIP: 5.000 Kz</div>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <button class="btn btn-gold" style="width:100%" onclick="document.getElementById('fitas').scrollIntoView({behavior:'smooth'})">Comprar Fita</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PURCHASE FORM -->
+    <section id="fitas" class="card">
+      <h2>Comprar Fita — Festival Académico (Batismo)</h2>
+      <p class="muted">Preencha os seus dados. O administrador receberá notificação com Nome, Telefone e Sala.</p>
+
+      <form id="purchaseForm" style="margin-top:12px;display:grid;gap:10px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="p_name" required placeholder="Nome completo" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef9">
+          <input id="p_phone" required placeholder="Telefone (ex.: +244 9XX XXX XXX)" style="width:220px;padding:10px;border-radius:8px;border:1px solid #e6eef9">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="p_email" placeholder="E-mail (opcional)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef9">
+          <input id="p_sala" required placeholder="Sala / Turma (ex.: 12A)" style="width:140px;padding:10px;border-radius:8px;border:1px solid #e6eef9">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <label>Evento:</label>
+          <select id="p_event" style="padding:8px;border-radius:8px;border:1px solid #e6eef9;width:260px">
+            <option value="festival">Festival Académico dos Calouros</option>
+            <option value="batismo">Batismo dos Alunos (subtema)</option>
+          </select>
+
+          <label>Tipo de fita:</label>
+          <select id="p_type" style="padding:8px;border-radius:8px;border:1px solid #e6eef9;width:180px">
+            <option value="normal">Área Normal — 2.500 Kz</option>
+            <option value="vip">Área VIP — 5.000 Kz</option>
+          </select>
+
+          <label>Quantidade:</label>
+          <select id="p_qty" style="padding:8px;border-radius:8px;border:1px solid #e6eef9;width:90px">
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+          </select>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="muted">Total: <strong id="p_total">2.500 Kz</strong></div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn btn-ghost" onclick="resetPurchase()">Limpar</button>
+            <button type="submit" class="btn btn-blue">Finalizar (Simular Multicaixa)</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="galeriaSection" class="card">
+      <h2>Galeria</h2>
+      <p class="muted">Fotos das edições anteriores — o administrador pode enviar novas imagens.</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="adminModal" class="modal-backdrop" role="dialog" aria-hidden="true">
+      <div class="modal" role="document">
+        <h2>Painel do Administrador — Entrar</h2>
+        <div style="display:grid;gap:8px;margin-top:12px">
+          <input id="adminEmail" placeholder="E-mail do administrador" style="padding:10px;border-radius:8px;border:1px solid #e6eef9" />
+          <input id="adminPassword" placeholder="Senha" type="password" style="padding:10px;border-radius:8px;border:1px solid #e6eef9" />
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn btn-ghost" onclick="closeAdmin()">Cancelar</button>
+            <button class="btn btn-blue" id="adminSignInBtn">Entrar</button>
+          </div>
+          <div class="muted">Administrador: Edivaldo Mussunda — 952096624 / 948635662</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN CONTAINER -->
+    <div id="adminContainer" class="card" style="display:none">
+      <h2>Painel do Administrador</h2>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input id="filterName" placeholder="Pesquisar por nome..." style="padding:8px;border-radius:8px;border:1px solid #e6eef9" />
+          <select id="filterType" style="padding:8px;border-radius:8px;border:1px solid #e6eef9">
+            <option value="">Todos os tipos</option>
+            <option value="Área Normal">Área Normal</option>
+            <option value="Área VIP">Área VIP</option>
+          </select>
+          <label class="muted">De</label><input id="filterFrom" type="date" />
+          <label class="muted">Até</label><input id="filterTo" type="date" />
+          <button class="btn btn-ghost" onclick="clearFilters()">Limpar</button>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-gold" onclick="exportFilteredPDF()">📄 Exportar PDF</button>
+          <button class="btn btn-blue" onclick="logoutAdmin()">Sair</button>
+        </div>
+      </div>
+
+      <div style="overflow:auto;margin-top:12px">
+        <table>
+          <thead><tr><th>Nome</th><th>Telefone</th><th>Sala</th><th>Evento</th><th>Tipo</th><th>Qtd</th><th>Valor (Kz)</th><th>Data</th></tr></thead>
+          <tbody id="purchasesBody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:12px"><strong>Total (filtrado):</strong> <span id="filteredTotal">0 Kz</span></div>
+
+      <hr style="margin:16px 0">
+
+      <div>
+        <h3>Enviar foto para galeria</h3>
+        <input type="file" id="adminPhotoInput" accept="image/*" />
+        <button class="btn btn-blue" onclick="uploadAdminPhoto()">Enviar</button>
+        <p id="adminUploadStatus" class="muted"></p>
+      </div>
+    </div>
+
+    <footer style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>Instituto Médio Politécnico Alda Lara</strong><br>
+          <span class="muted">Festival Académico dos Calouros — Batismo dos Alunos</span>
+        </div>
+        <div style="text-align:right">
+          <strong>Administrador</strong><br>
+          Edivaldo Mussunda — <a href="tel:+244952096624">952 096 624</a> / <a href="tel:+244948635662">948 635 662</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase + App logic (modular imports) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-analytics.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL, listAll } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-storage.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+
+    // ---------- firebaseConfig fornecido ----------
+    const firebaseConfig = {
+      apiKey: "AIzaSyBhiqYNTm4gqmLv1J6xFTZiaXP-OSMZP1A",
+      authDomain: "batismo-2423f.firebaseapp.com",
+      projectId: "batismo-2423f",
+      storageBucket: "batismo-2423f.firebasestorage.app",
+      messagingSenderId: "357271570709",
+      appId: "1:357271570709:web:2a636f6e8d72d95bd3811c",
+      measurementId: "G-RFC2QPP9W6"
+    };
+
+    // admin email
+    const ADMIN_EMAIL = "edivaldo.mussunda@gmail.com";
+
+    // init
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch(e){/* ignore analytics error on some hosts */ }
+
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+    const auth = getAuth(app);
+
+    // DOM refs
+    const galleryEl = document.getElementById('gallery');
+    const purchaseForm = document.getElementById('purchaseForm');
+    const p_total = document.getElementById('p_total');
+    const purchasesBody = document.getElementById('purchasesBody');
+    const filteredTotalEl = document.getElementById('filteredTotal');
+    const filterName = document.getElementById('filterName');
+    const filterType = document.getElementById('filterType');
+    const filterFrom = document.getElementById('filterFrom');
+    const filterTo = document.getElementById('filterTo');
+    const toast = document.getElementById('toast');
+
+    let allPurchases = [];
+    let unsubscribePurchases = null;
+
+    // Load gallery
+    async function loadGallery(){
+      galleryEl.innerHTML = '';
+      try {
+        const listRef = ref(storage, 'galeria/');
+        const res = await listAll(listRef);
+        for(const itemRef of res.items){
+          const url = await getDownloadURL(itemRef);
+          const img = document.createElement('img'); img.src = url; galleryEl.appendChild(img);
+        }
+      } catch(err){
+        console.warn('Erro galeria:', err);
+      }
+    }
+    loadGallery();
+
+    // Purchase form logic
+    function calcTotal(){
+      const type = document.getElementById('p_type').value;
+      const qty = parseInt(document.getElementById('p_qty').value, 10) || 1;
+      const per = type === 'vip' ? 5000 : 2500;
+      return per * qty;
+    }
+    document.getElementById('p_type').addEventListener('change', ()=> p_total.textContent = calcTotal().toLocaleString() + ' Kz');
+    document.getElementById('p_qty').addEventListener('change', ()=> p_total.textContent = calcTotal().toLocaleString() + ' Kz');
+    p_total.textContent = calcTotal().toLocaleString() + ' Kz';
+
+    function resetPurchase(){ purchaseForm.reset(); p_total.textContent = calcTotal().toLocaleString() + ' Kz'; }
+
+    purchaseForm.addEventListener('submit', async (ev)=>{
+      ev.preventDefault();
+      const name = document.getElementById('p_name').value.trim();
+      const phone = document.getElementById('p_phone').value.trim();
+      const email = document.getElementById('p_email').value.trim();
+      const sala = document.getElementById('p_sala').value.trim();
+      const event = document.getElementById('p_event').value;
+      const type = document.getElementById('p_type').value;
+      const qty = parseInt(document.getElementById('p_qty').value,10) || 1;
+      const valorUnit = type === 'vip' ? 5000 : 2500;
+      const total = valorUnit * qty;
+
+      if(!confirm(`Confirmar compra de ${qty} fita(s) (${type==='vip'?'VIP':'Normal'}) por ${total.toLocaleString()} Kz?`)) return;
+
+      try{
+        await addDoc(collection(db,'compras'), {
+          nome: name,
+          telefone: phone,
+          email: email || null,
+          sala: sala,
+          evento: event,
+          tipo: type === 'vip' ? 'Área VIP' : 'Área Normal',
+          quantidade: qty,
+          valorUnit: valorUnit,
+          total: total,
+          createdAt: new Date().toISOString()
+        });
+
+        const compraAtual = { nome: name, tipo: type==='vip' ? 'Área VIP' : 'Área Normal', valor: total, data: new Date().toLocaleString('pt-PT') };
+        showToast(`Compra registada — ${name} • ${phone} • Sala: ${sala}`);
+        generateReceiptPDF(compraAtual);
+        resetPurchase();
+      } catch(err){
+        console.error('Erro ao salvar compra:', err);
+        alert('Erro ao registrar compra. Tente novamente.');
+      }
+    });
+
+    // Realtime listener for purchases (admin)
+    function startPurchasesListener(){
+      const q = query(collection(db,'compras'), orderBy('createdAt','desc'));
+      if(unsubscribePurchases) unsubscribePurchases();
+      unsubscribePurchases = onSnapshot(q, snapshot=>{
+        allPurchases = [];
+        snapshot.forEach(doc => allPurchases.push({ id: doc.id, ...(doc.data()) }));
+        renderPurchasesTable();
+        snapshot.docChanges().forEach(change=>{
+          if(change.type === 'added'){
+            showAdminNotification(change.doc.data());
+          }
+        });
+      }, err => console.error('onSnapshot error:', err));
+    }
+
+    // Render & filters
+    function renderPurchasesTable(){
+      purchasesBody.innerHTML = '';
+      const nameQ = (filterName.value || '').trim().toLowerCase();
+      const typeQ = filterType.value;
+      const fromQ = filterFrom.value ? new Date(filterFrom.value) : null;
+      const toQ = filterTo.value ? new Date(filterTo.value) : null;
+      let totalFiltered = 0;
+
+      const filtered = allPurchases.filter(p=>{
+        if(nameQ && !((p.nome||'').toLowerCase().includes(nameQ))) return false;
+        if(typeQ && p.tipo !== typeQ) return false;
+        if(fromQ){ const d = new Date(p.createdAt); if(d < fromQ) return false; }
+        if(toQ){ const d = new Date(p.createdAt); const end = new Date(toQ); end.setDate(end.getDate()+1); if(d >= end) return false; }
+        return true;
+      });
+
+      for(const p of filtered){
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(p.nome)}</td>
+          <td>${escapeHtml(p.telefone||'')}</td>
+          <td>${escapeHtml(p.sala||'')}</td>
+          <td>${escapeHtml(p.evento === 'festival' ? 'Festival Académico' : 'Batismo dos Alunos')}</td>
+          <td>${escapeHtml(p.tipo)}</td>
+          <td>${p.quantidade}</td>
+          <td>${(p.total||0).toLocaleString()}</td>
+          <td>${escapeHtml(formatDate(p.createdAt))}</td>
+        `;
+        purchasesBody.appendChild(tr);
+        totalFiltered += (p.total||0);
+      }
+      filteredTotalEl.textContent = totalFiltered.toLocaleString() + ' Kz';
+    }
+
+    [filterName, filterType, filterFrom, filterTo].forEach(el => el.addEventListener('input', renderPurchasesTable));
+    function clearFilters(){ filterName.value=''; filterType.value=''; filterFrom.value=''; filterTo.value=''; renderPurchasesTable(); }
+
+    // Auth (Firebase)
+    document.getElementById('adminSignInBtn').addEventListener('click', ()=> loginAdmin());
+    async function loginAdmin(){
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value.trim();
+      if(!email || !password){ alert('Preencha e-mail e senha'); return; }
+      try{
+        await signInWithEmailAndPassword(auth, email, password);
+      }catch(err){
+        console.error('Erro login:', err);
+        alert('Falha no login: ' + (err.message || err.code));
+      }
+    }
+
+    function closeAdmin(){ document.getElementById('adminModal').style.display = 'none'; document.getElementById('adminModal').setAttribute('aria-hidden','true'); }
+    function openAdminLogin(){ document.getElementById('adminModal').style.display = 'flex'; document.getElementById('adminModal').setAttribute('aria-hidden','false'); }
+
+    onAuthStateChanged(auth, user => {
+      if(user && user.email === ADMIN_EMAIL){
+        document.getElementById('adminContainer').style.d
